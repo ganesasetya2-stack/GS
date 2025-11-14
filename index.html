@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta untuk Salsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --paper: #fffaf0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 21px;
+            justify-content: space-between;
+        }
+
+        .bar {
+            height: 3px;
+            width: 100%;
+            background-color: var(--dark);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+
+        .letter-container {
+            width: 100%;
+            perspective: 1500px;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            width: 100%;
+            background: #e9ecef;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L50,30 L100,0" stroke="%23d1d5db" stroke-width="1" fill="none"/></svg>');
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .envelope.opened {
+            min-height: 900px;
+            transform: translateY(-20px);
+        }
+
+        .envelope-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            border-radius: 16px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .envelope.opened .envelope-front {
+            transform: translateY(-100%) rotateX(180deg);
+            opacity: 0;
+        }
+
+        .envelope-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .envelope-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .seal {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 3;
+            animation: pulse 2s infinite;
+        }
+
+        .seal:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+        }
+
+        .seal::after {
+            content: '✉';
+            font-size: 32px;
+            color: white;
+        }
+
+        .instruction {
+            color: #95a5a6;
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        .letter {
+            position: relative;
+            width: 95%;
+            max-width: 800px;
+            background: var(--paper);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            z-index: 1;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: var(--transition);
+            margin: 20px auto;
+        }
+
+        .envelope.opened .letter {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .letter-header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            margin: 20px auto;
+            border-radius: 3px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .date {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .letter-body {
+            line-height: 1.8;
+            font-size: 1.15rem;
+            color: var(--dark);
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+            padding: 0 4px;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(231, 76, 60, 0.2);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .memory {
+            background: rgba(255, 248, 220, 0.6);
+            padding: 25px;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .memory::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin: 0 5px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 45px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--dark);
+        }
+
+        .signature::before {
+            content: '';
+            display: block;
+            width: 140px;
+            height: 2px;
+            background: linear-gradient(to right, #bdc3c7, #95a5a6);
+            margin: 25px 0 20px auto;
+        }
+
+        .signature-name {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Floating Hearts */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--primary);
+            opacity: 0;
+            animation: float 8s ease-in-out forwards;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) translateX(calc(-50px + 100px * var(--direction))) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 20px rgba(231, 76, 60, 0.7), 0 0 0 10px rgba(231, 76, 60, 0.1);
+            }
+            100% {
+                box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                animation: slideDown 0.4s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-link {
+                padding: 15px 25px;
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+
+            .container {
+                padding: 140px 15px 30px;
+            }
+
+            .envelope-title {
+                font-size: 1.8rem;
+            }
+
+            .envelope-subtitle {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .letter {
+                padding: 35px 25px;
+                margin: 15px auto;
+            }
+
+            .letter-body {
+                font-size: 1.05rem;
+            }
+
+            .memory {
+                padding: 20px 15px 20px 45px;
+                font-size: 1rem;
+            }
+
+            .signature {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope-title {
+                font-size: 1.6rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .date {
+                font-size: 1rem;
+            }
+
+            .letter-body {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            .letter {
+                padding: 30px 20px;
+            }
+
+            .seal {
+                width: 60px;
+                height: 60px;
+            }
+
+            .seal::after {
+                font-size: 28px;
+            }
+        }
+
+        /* Hamburger animation */
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-heart"></i>
+            <span>GS</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Beranda</a>
+            <a href="#letter" class="nav-link">Surat Cinta</a>
+            <a href="#memories" class="nav-link">Kenangan</a>
+            <a href="#future" class="nav-link">Masa Depan</a>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="letter-container">
+            <div class="envelope" id="envelope">
+                <div class="hearts" id="hearts"></div>
+                
+                <div class="envelope-front">
+                    <h2 class="envelope-title">Untuk Salsaku Tersayang</h2>
+                    <p class="envelope-subtitle">
+                        Sebuah surat cinta yang ditulis dengan sepenuh hati<br>
+                        dari hatiku yang selalu merindukanmu di Bandung
+                    </p>
+                    <div class="seal" id="seal"></div>
+                    <p class="instruction">
+                        <i class="fas fa-mouse-pointer"></i> Klik segel merah untuk membuka surat ini ❤️
+                    </p>
+                </div>
+                
+                <div class="letter">
+                    <div class="letter-header">
+                        <h1>Surat Cinta untuk Salsaku</h1>
+                        <div class="date">Bandung, musim hujan yang membuatku semakin rindu...</div>
+                    </div>
+                    
+                    <div class="letter-body">
+                        <p>Halo <span class="highlight">Sayangku</span>,</p>
+                        
+                        <p>Aku menulis surat ini di tengah malam yang sunyi, saat kota ini tidur dan pikiranku hanya dipenuhi oleh bayangan senyummu. Jarak antara kita—<span class="location-tag">Rangkasbitung</span> dan <span class="location-tag">Bandung</span>—terasa seperti samudra yang luas, tapi percayalah, setiap kilometer yang memisahkan kita tidak pernah mampu mengurangi sedikit pun cintaku padamu.</p>
+                        
+                        <p>Aku tahu kau sedang sibuk dengan kuliah dan proyek penelitianmu di kampus. Setiap kali kau menceritakan tentang tantangan yang kau hadapi, tentang begadang untuk menyelesaikan laporan, atau diskusi panjang dengan dosen pembimbing, aku tidak hanya merasakan rindu—aku merasakan <span class="highlight">bangga</span>. Bangga memiliki seorang perempuan yang begitu gigih, cerdas, dan penuh semangat seperti dirimu. Kau tidak hanya mengejar mimpi, Sayang—kau membangunnya dengan tanganmu sendiri, langkah demi langkah. Dan aku di sini, selalu mendukungmu, mendoakanmu, dan menunggumu dengan sabar.</p>
+                        
+                        <div class="memory" id="memories">
+                            "Aku masih ingat sore itu di Es Cream Om  dekat sekolah kita duduk berjam-jam hanya untuk berbagi secangkir Es Cream dan cerita. Cahaya matahari sore menembus jendela, menyinari wajahmu yang sedang tertawa. Atau malam-malam di depan rumahmu, berbaring berdampingan, menghitung bintang sambil berjanji bahwa suatu hari nanti, kita akan membangun rumah dengan atap yang sama indahnya untuk melihat langit bersama..."
+                        </div>
+                        
+                        <p>Kenangan-kenangan itu menjadi pelita di tengah malam-malam rindu ini. Mereka mengingatkanku bahwa cinta kita bukan sekadar perasaan sesaat, tapi fondasi yang kokoh—dibangun dari tawa yang tulus, diskusi yang mendalam, dan keheningan yang nyaman di antara kita.</p>
+                        
+                        <p>Jarak ini hanyalah ujian kecil dalam kisah besar kita, Sayangku. Aku berjanji: setiap hari yang kita lewati terpisah adalah satu hari lebih dekat menuju saat kita tidak perlu lagi menghitung jarak. Aku percaya pada kita. Percaya bahwa cinta yang tumbuh dari ketulusan dan kesetiaan seperti kita akan selalu menemukan jalannya—melampaui kota, waktu, dan segala rintangan.</p>
+                        
+                        <div id="future">
+                            <p>Teruslah bersinar di Bandung sana. Kejar mimpi-mimpimu dengan sepenuh hati. Aku akan di sini, menjaga api cinta kita tetap menyala, menunggu saat kita bisa kembali berjalan beriringan, tanpa perlu lagi berpamitan di stasiun atau bandara.</p>
+                            
+                            <p>Karena bagiku, kau bukan hanya kekasih—kau rumah. Dan tidak peduli seberapa jauh aku pergi, hatiku selalu tahu jalan pulang kepadamu.</p>
+                        </div>
+                        
+                        <div class="signature">
+                            Selalu dan selamanya,<br>
+                            <span class="signature-name">Ganesa Setya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const envelope = document.getElementById('envelope');
+            const seal = document.getElementById('seal');
+            const heartsContainer = document.getElementById('hearts');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            // Mobile Navigation Toggle
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.innerHTML = '❤';
+                        
+                        // Random position and direction
+                        const left = Math.random() * 100;
+                        const direction = Math.random() > 0.5 ? 1 : -1;
+                        heart.style.left = `${left}%`;
+                        heart.style.setProperty('--direction', direction);
+                        heart.style.animationDelay = `${Math.random() * 4}s`;
+                        
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 8000);
+                    }, i * 400);
+                }
+            }
+            
+            // Open envelope
+            seal.addEventListener('click', function() {
+                envelope.classList.add('opened');
+                createHearts();
+                
+                // Create continuous heart animation
+                setInterval(createHearts, 6000);
+            });
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const offset = targetId === '#home' ? 0 : 120;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Initial hearts
+            createHearts();
+            
+            // Add scroll animation for letter sections
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe letter sections
+            document.querySelectorAll('.letter-body p, .memory, .signature').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
